@@ -1,5 +1,5 @@
 pipeline {
-    agents any
+    agent any
     stages {
         stage('PULL'){
             steps{
@@ -20,17 +20,17 @@ pipeline {
         }
         stage('DOCKER-BUILD'){
             steps{
-                
+                echo 'Docker success'
             }
         }
         stage('DOCKER-PUSH'){
             steps{
-                
+                echo 'Push success'
             }
         }
         stage('DEPLOY'){
             steps{
-                
+                echo 'Deploy success'
             }
         }
     }
