@@ -1,0 +1,37 @@
+pipeline {
+    agents any
+    stages {
+        stage('PULL'){
+            steps{
+                git branch: 'main', url: 'https://github.com/shubhamkalsait/medpharm-erp.git'
+            }
+        }
+        stage('BUILD'){
+            steps{
+                sh '''cd user-service
+                    mvn clean package -DskipTests
+                    '''
+            }
+        }
+        stage('TEST'){
+            steps{
+                echo 'Test success'
+            }
+        }
+        stage('DOCKER-BUILD'){
+            steps{
+                
+            }
+        }
+        stage('DOCKER-PUSH'){
+            steps{
+                
+            }
+        }
+        stage('DEPLOY'){
+            steps{
+                
+            }
+        }
+    }
+}
