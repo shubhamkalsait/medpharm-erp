@@ -20,7 +20,9 @@ pipeline {
         }
         stage('DOCKER-BUILD'){
             steps{
-                sh '''cd user-service
+                sh '''ls
+                    cd user-service
+                    ls
                     docker build -t shubhamkalsait1/user-service:b58-latest .'''
             }
         }
