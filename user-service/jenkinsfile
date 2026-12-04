@@ -20,12 +20,13 @@ pipeline {
         }
         stage('DOCKER-BUILD'){
             steps{
-                echo 'Docker success'
+                sh '''cd user-service
+                    docker build -t shubhamkalsait1/user-service:b58-latest .'''
             }
         }
         stage('DOCKER-PUSH'){
             steps{
-                echo 'Push success'
+                sh 'docker push shubhamkalsait1/user-service:b58-latest .'
             }
         }
         stage('DEPLOY'){
