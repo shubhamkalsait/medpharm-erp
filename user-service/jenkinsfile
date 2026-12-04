@@ -26,7 +26,7 @@ pipeline {
         }
         stage('DOCKER-PUSH'){
             steps{
-                sh 'docker push shubhamkalsait1/user-service:b58-latest .'
+                sh 'docker push shubhamkalsait1/user-service:b58-latest'
             }
         }
         stage('DEPLOY'){
