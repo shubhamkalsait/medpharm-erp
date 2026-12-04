@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('PULL'){
             steps{
-                git branch: 'main', url: 'https://github.com/shubhamkalsait/medpharm-erp.git'
+                git branch: 'feature-jenkins', url: 'https://github.com/shubhamkalsait/medpharm-erp.git'
             }
         }
         stage('BUILD'){
@@ -20,9 +20,7 @@ pipeline {
         }
         stage('DOCKER-BUILD'){
             steps{
-                sh '''ls
-                    cd user-service
-                    ls
+                sh '''cd user-service
                     docker build -t shubhamkalsait1/user-service:b58-latest .'''
             }
         }
