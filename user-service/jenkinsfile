@@ -16,7 +16,7 @@ pipeline {
         stage('TEST'){
             steps{
                 withSonarQubeEnv(credentialsId: 'sonar-cred', Installation: 'sonar') {
-                    mvn sonar:sonar -Dsonar.projectKey=user-app -Dsonar.projectName='user-app' 
+                    mvn sonar:sonar
                 }
             }
         }
