@@ -25,6 +25,13 @@ pipeline {
                 }
             }
         }
+        stage('QUALITY-GATE'){
+            steps{
+                timeout(10) {
+                    waitForQualityGate true
+                }
+            }
+        }
         stage('DOCKER-BUILD'){
             steps{
                 sh '''cd user-service
