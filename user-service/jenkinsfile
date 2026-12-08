@@ -15,7 +15,7 @@ pipeline {
         }
         stage('TEST'){
             steps{
-                withSonarQubeEnv(credentialsId: 'sonar-cred', Installation: 'sonar') {
+                withSonarQubeEnv(credentialsId: 'sonar-cred', installationName: 'sonar') {
                     mvn sonar:sonar
                 }
             }
