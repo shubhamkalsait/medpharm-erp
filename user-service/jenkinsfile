@@ -15,7 +15,9 @@ pipeline {
         }
         stage('TEST'){
             steps{
-                echo 'Test success'
+                withSonarQubeEnv(credentialsId: 'sonar-cred', Installation: 'sonar') {
+                    mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=user-app -Dsonar.projectName='user-app' 
+                }
             }
         }
         stage('DOCKER-BUILD'){
