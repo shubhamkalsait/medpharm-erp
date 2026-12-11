@@ -51,4 +51,13 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            cleanWs(
+                    cleanWhenNotBuilt: false,
+                    deleteDirs: true
+            )
+            sh 'docker rmi -f shubhamkalsait1/user-service:b58-latest'
+        }
+    }
 }
