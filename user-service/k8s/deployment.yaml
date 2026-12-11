@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: user-service
-        image: 728735520903.dkr.ecr.ap-southeast-2.amazonaws.com/users-service:latest
+        image: shubhamkalsait1/user-service:b58-latest
         ports:
         - containerPort: 8081
         resources:

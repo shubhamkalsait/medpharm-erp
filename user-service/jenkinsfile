@@ -45,7 +45,9 @@ pipeline {
         }
         stage('DEPLOY'){
             steps{
-                echo 'Deploy success'
+                sh '''cd user-service
+                        kubectl apply -f k8s/
+                        ''' 
             }
         }
     }
